@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CerveTrace — Trazabilidad de Cervezas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header__container">
+            <a href="#" class="header__logo" data-section="hero">
+                <svg class="header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+                    <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+                    <line x1="6" y1="2" x2="6" y2="4"/>
+                    <line x1="10" y1="2" x2="10" y2="4"/>
+                    <line x1="14" y1="2" x2="14" y2="4"/>
+                </svg>
+                CerveTrace
+            </a>
+            <button class="header__toggle" aria-label="Menú">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="header__nav" id="mainNav">
+                <a href="#" class="nav__link active" data-section="hero">Inicio</a>
+                <a href="#" class="nav__link" data-section="produccion">Producción</a>
+                <a href="#" class="nav__link" data-section="distribucion">Distribución</a>
+                <a href="#" class="nav__link" data-section="punto-venta">Punto de Venta</a>
+                <a href="#" class="nav__link" data-section="consumidor">Consumidor</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+
+        <!-- Hero -->
+        <section class="section section--hero active" id="hero">
+            <div class="container">
+                <div class="hero">
+                    <h1 class="hero__title">Trazabilidad<br><span class="hero__highlight">Cervecera</span></h1>
+                    <p class="hero__subtitle">Seguimiento completo del proceso cervecero: desde la producción hasta tu mesa. Transparencia, calidad y confianza en cada lote.</p>
+                    <div class="hero__actions">
+                        <button class="btn btn--primary" data-section="produccion">Registrar Producción</button>
+                        <button class="btn btn--outline" data-section="consumidor">Consultar Lote</button>
+                    </div>
+                    <div class="hero__stages">
+                        <div class="stage-card" data-section="produccion">
+                            <div class="stage-card__icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6m0 0l-3-3m3 3l3-3"/><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M7 14h10"/></svg>
+                            </div>
+                            <h3>Producción</h3>
+                            <p>Registro de lotes e ingredientes</p>
+                        </div>
+                        <div class="stage-card" data-section="distribucion">
+                            <div class="stage-card__icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                            </div>
+                            <h3>Distribución</h3>
+                            <p>Transporte y condiciones</p>
+                        </div>
+                        <div class="stage-card" data-section="punto-venta">
+                            <div class="stage-card__icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                            </div>
+                            <h3>Punto de Venta</h3>
+                            <p>Recepción y verificación</p>
+                        </div>
+                        <div class="stage-card" data-section="consumidor">
+                            <div class="stage-card__icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            </div>
+                            <h3>Consumidor</h3>
+                            <p>Consulta y verificación</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Producción -->
+        <section class="section" id="produccion">
+            <div class="container">
+                <div class="section__header">
+                    <span class="section__badge">Etapa 1</span>
+                    <h2 class="section__title">Producción</h2>
+                    <p class="section__desc">Registra cada lote de cerveza con sus ingredientes y detalles de elaboración.</p>
+                </div>
+                <form class="form" id="formProduccion">
+                    <div class="form__grid">
+                        <div class="form__group">
+                            <label class="form__label" for="prod-lote">Número de Lote</label>
+                            <input class="form__input" type="text" id="prod-lote" readonly placeholder="Se genera automáticamente">
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="prod-ingredientes">Ingredientes</label>
+                            <textarea class="form__input form__textarea" id="prod-ingredientes" placeholder="Ej: Malta, Lúpulo, Levadura, Agua..." required></textarea>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="prod-fecha">Fecha de Elaboración</label>
+                            <input class="form__input" type="date" id="prod-fecha" required>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="prod-sabor">Tipo de Sabor</label>
+                            <select class="form__input form__select" id="prod-sabor" required>
+                                <option value="">Seleccionar...</option>
+                                <option value="Suave">Suave</option>
+                                <option value="Amarga">Amarga</option>
+                            </select>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="prod-volumen">Volumen Producido (L)</label>
+                            <input class="form__input" type="number" id="prod-volumen" min="1" placeholder="Ej: 500" required>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="prod-responsable">Responsable</label>
+                            <input class="form__input" type="text" id="prod-responsable" placeholder="Nombre del responsable" required>
+                        </div>
+                    </div>
+                    <button class="btn btn--primary btn--full" type="submit">Registrar Producción</button>
+                </form>
+                <div class="table-wrapper" id="tablaProduccion" style="display:none;">
+                    <h3 class="table__title">Registros de Producción</h3>
+                    <div class="table-scroll">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Lote</th>
+                                    <th>Ingredientes</th>
+                                    <th>Fecha</th>
+                                    <th>Sabor</th>
+                                    <th>Volumen (L)</th>
+                                    <th>Responsable</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyProduccion"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Distribución -->
+        <section class="section" id="distribucion">
+            <div class="container">
+                <div class="section__header">
+                    <span class="section__badge">Etapa 2</span>
+                    <h2 class="section__title">Distribución</h2>
+                    <p class="section__desc">Registra el transporte y las condiciones de envío de cada lote.</p>
+                </div>
+                <form class="form" id="formDistribucion">
+                    <div class="form__grid">
+                        <div class="form__group">
+                            <label class="form__label" for="dist-lote">Código de Lote</label>
+                            <input class="form__input" type="text" id="dist-lote" placeholder="Ej: LOT-2026-001" required>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="dist-transportista">Transportista</label>
+                            <input class="form__input" type="text" id="dist-transportista" placeholder="Nombre del transportista" required>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="dist-fecha">Fecha de Despacho</label>
+                            <input class="form__input" type="date" id="dist-fecha" required>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="dist-destino">Destino</label>
+                            <input class="form__input" type="text" id="dist-destino" placeholder="Ciudad o dirección" required>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="dist-temperatura">Temperatura de Transporte (°C)</label>
+                            <input class="form__input" type="number" id="dist-temperatura" placeholder="Ej: 4" required>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="dist-observaciones">Observaciones</label>
+                            <textarea class="form__input form__textarea" id="dist-observaciones" placeholder="Notas adicionales..."></textarea>
+                        </div>
+                    </div>
+                    <button class="btn btn--primary btn--full" type="submit">Registrar Distribución</button>
+                </form>
+                <div class="table-wrapper" id="tablaDistribucion" style="display:none;">
+                    <h3 class="table__title">Registros de Distribución</h3>
+                    <div class="table-scroll">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Lote</th>
+                                    <th>Transportista</th>
+                                    <th>Fecha</th>
+                                    <th>Destino</th>
+                                    <th>Temp. (°C)</th>
+                                    <th>Observaciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyDistribucion"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Punto de Venta -->
+        <section class="section" id="punto-venta">
+            <div class="container">
+                <div class="section__header">
+                    <span class="section__badge">Etapa 3</span>
+                    <h2 class="section__title">Punto de Venta</h2>
+                    <p class="section__desc">Registra la recepción y el estado del producto en el establecimiento.</p>
+                </div>
+                <form class="form" id="formPuntoVenta">
+                    <div class="form__grid">
+                        <div class="form__group">
+                            <label class="form__label" for="pv-lote">Código de Lote</label>
+                            <input class="form__input" type="text" id="pv-lote" placeholder="Ej: LOT-2026-001" required>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="pv-establecimiento">Nombre del Establecimiento</label>
+                            <input class="form__input" type="text" id="pv-establecimiento" placeholder="Nombre del comercio" required>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="pv-ubicacion">Ubicación</label>
+                            <input class="form__input" type="text" id="pv-ubicacion" placeholder="Dirección del establecimiento" required>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="pv-fecha">Fecha de Recepción</label>
+                            <input class="form__input" type="date" id="pv-fecha" required>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="pv-estado">Estado del Producto</label>
+                            <select class="form__input form__select" id="pv-estado" required>
+                                <option value="">Seleccionar...</option>
+                                <option value="Óptimo">Óptimo</option>
+                                <option value="Aceptable">Aceptable</option>
+                                <option value="Dañado">Dañado</option>
+                                <option value="Rechazado">Rechazado</option>
+                            </select>
+                        </div>
+                        <div class="form__group form__group--checkbox">
+                            <label class="form__checkbox-label">
+                                <input class="form__checkbox" type="checkbox" id="pv-verificacion">
+                                <span class="form__checkbox-custom"></span>
+                                Verificación visual de autenticidad aprobada
+                            </label>
+                        </div>
+                    </div>
+                    <button class="btn btn--primary btn--full" type="submit">Registrar Recepción</button>
+                </form>
+                <div class="table-wrapper" id="tablaPuntoVenta" style="display:none;">
+                    <h3 class="table__title">Registros de Punto de Venta</h3>
+                    <div class="table-scroll">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Lote</th>
+                                    <th>Establecimiento</th>
+                                    <th>Ubicación</th>
+                                    <th>Fecha</th>
+                                    <th>Estado</th>
+                                    <th>Verificado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyPuntoVenta"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Consumidor -->
+        <section class="section" id="consumidor">
+            <div class="container">
+                <div class="section__header">
+                    <span class="section__badge">Etapa 4</span>
+                    <h2 class="section__title">Consumidor</h2>
+                    <p class="section__desc">Consulta la trazabilidad completa de tu cerveza ingresando el código de lote.</p>
+                </div>
+                <div class="search-box">
+                    <div class="search-box__inner">
+                        <input class="form__input search-box__input" type="text" id="cons-lote" placeholder="Ingresa el código de lote...">
+                        <button class="btn btn--primary" id="btnBuscarLote">Buscar</button>
+                    </div>
+                </div>
+                <div id="resultadoConsulta" class="consulta-resultado" style="display:none;">
+                    <h3 class="consulta-resultado__title">Trazabilidad del Lote: <span id="loteConsultado"></span></h3>
+                    <div class="timeline" id="timeline"></div>
+                </div>
+                <div id="sinResultados" class="empty-state" style="display:none;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="empty-state__icon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <p>No se encontraron registros para este lote.</p>
+                </div>
+
+                <div class="anomalia-section">
+                    <button class="btn btn--outline btn--sm" id="btnMostrarAnomalia">Reportar Anomalía</button>
+                    <form class="form anomalia-form" id="formAnomalia" style="display:none;">
+                        <div class="form__group">
+                            <label class="form__label" for="anom-lote">Código de Lote</label>
+                            <input class="form__input" type="text" id="anom-lote" placeholder="Ej: LOT-2026-001" required>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="anom-tipo">Tipo de Anomalía</label>
+                            <select class="form__input form__select" id="anom-tipo" required>
+                                <option value="">Seleccionar...</option>
+                                <option value="Sabor alterado">Sabor alterado</option>
+                                <option value="Envase dañado">Envase dañado</option>
+                                <option value="Producto vencido">Producto vencido</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="anom-descripcion">Descripción</label>
+                            <textarea class="form__input form__textarea" id="anom-descripcion" placeholder="Describe la anomalía..." required></textarea>
+                        </div>
+                        <button class="btn btn--danger btn--full" type="submit">Enviar Reporte</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__inner">
+                <div class="footer__brand">
+                    <svg class="footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+                        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+                        <line x1="6" y1="2" x2="6" y2="4"/>
+                        <line x1="10" y1="2" x2="10" y2="4"/>
+                        <line x1="14" y1="2" x2="14" y2="4"/>
+                    </svg>
+                    <span>CerveTrace</span>
+                </div>
+                <p class="footer__text">Sistema de trazabilidad cervecera — Preparado para integración con Blockchain</p>
+                <p class="footer__copy">&copy; 2026 CerveTrace. Proyecto educativo.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/produccion.js"></script>
+    <script src="js/distribucion.js"></script>
+    <script src="js/puntoVenta.js"></script>
+    <script src="js/consumidor.js"></script>
+</body>
+</html>
